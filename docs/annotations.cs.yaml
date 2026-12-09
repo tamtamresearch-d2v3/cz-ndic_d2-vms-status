@@ -12,7 +12,7 @@
 VmsPublication:
   feedType:
     ndic: Odkaz na zdroj dat v registru národního přístupového bodu (https://registr.dopravniinfo.cz/),
-      např. `x-source:cz-ndic_d2-vms-status-fixed-pull-v3`. Formát určují atributy `@profileName` a `@profileVersion`.
+      např. `x-source:cz-ndic_d2-vms-status-fixed-v3`. Formát určují atributy `@profileName` a `@profileVersion`.
   publicationTime:
     ndic: Čas vygenerování publikace; mění se s každým vygenerováním, i beze změny obsahu.
   publicationCreator:

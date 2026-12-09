@@ -5,7 +5,7 @@
 VmsPublication:
   feedType:
     ndic: Reference to the data source in the register of the national access point (https://registr.dopravniinfo.cz/),
-      e.g. `x-source:cz-ndic_d2-vms-status-fixed-pull-v3`. The format is identified by the `@profileName` and `@profileVersion`
+      e.g. `x-source:cz-ndic_d2-vms-status-fixed-v3`. The format is identified by the `@profileName` and `@profileVersion`
       attributes.
   publicationTime:
     ndic: Time the publication was generated; it changes with every generated publication, even without a change of content.
