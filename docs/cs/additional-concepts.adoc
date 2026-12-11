@@ -103,7 +103,7 @@ include::{samplesdir}/dynamic-5-trailer_deactivated.xml[tag=fault,indent=0]
   do tabulky piktogramů:
 ** tabulku určuje statická publikace v elementu `pictogramCodeListIdentifier`,
 ** tabulka piktogramů (identifikátor `cz-pictogram-code-list-v1.1`) je v sešitu `cz-pictogram-code-list.xlsx`
-   (součást balíčku specifikace `{schema-uri}.zip`, adresář `res`).
+   (součást balíčku specifikace `{spec-zip}`, adresář `res`).
 * Tabulka slouží *pouze k vysvětlení* (jak byl určitý symbol zakódován); vhodnost jejího použití posoudí
   odběratel.
 * Činné plochy typu text do tabulky frází neodkazují – fráze se nekódují; obsah popisují řádky textu
@@ -119,6 +119,33 @@ include::{samplesdir}/dynamic-5-trailer_deactivated.xml[tag=fault,indent=0]
   `https://mobilitydata.rsd.cz/VMS/C972FEAC-E862-44D4-B029-C037B27086BA/1/1`.
 * Odkazy na grafické zobrazení celého řadiče (statické) a celé VMS (dynamické) – bez indexu plochy – jsou
   ve statické publikaci.
+
+[[zpracovani]]
+=== Zpracování u odběratele
+
+* *Párování:* stav řadiče se páruje s řadičem statické publikace `x-format:cz-ndic_d2-vms-table-v1.3` podle
+  identifikátoru a verze tabulky a řadiče, VMS podle `@vmsIndex` a činná plocha podle `@displayAreaIndex`;
+  odkazuje-li stav na verzi, kterou odběratel nemá, načte aktuální tabulku.
+* *Rozsah publikace:* publikace obsahuje všechny řadiče, nebo jen změněné; řadič je vždy celou strukturou, takže
+  odběratel nahradí celý stav řadiče a řadič, který v publikaci chybí, si ponechá poslední stav.
+* *Přetížení:* `vmsDynamicConfiguration` a `vmsLocationOverride` nahrazují konfiguraci, resp. polohu ze statické
+  publikace celou.
+* *Deaktivace:* řadič s `vmsControllerFault` = `_extended` a `@_extendedValue` podle <<tab-faultIdentifier>>
+  je neaktivní; stav téže verze bez poruchy ho znovu aktivuje (<<life-cycle>>).
+* *Logické hodnoty:* chybějící logický element znamená, že stav není znám, nikoli hodnotu „nepravda“.
+include::{kitdir}/shared/cs/zpracovani.adoc[]
+
+[[validace]]
+=== Validace
+
+include::{kitdir}/shared/cs/validace.adoc[]
+* odkaz na existující tabulku a řadič statické publikace včetně verze; v dynamické publikaci aktivní nejvýše jedna
+  verze každého řadiče (<<life-cycle>>),
+* v každé VMS nejvýše jedna zpráva VMS s indexem 1 (bez cyklování),
+* `statusUpdateTime` řadiče rovný nejvyššímu `timeLastSet` jeho VMS,
+* deaktivace: `vmsControllerFault` = `_extended`, `@_extendedValue` podle <<tab-faultIdentifier>>
+  a `faultLastUpdateTime`,
+* kardinality zúžené pravidly NDIC (v tabulkách elementů tmavě modře).
 
 === Popis polohy VMS
 

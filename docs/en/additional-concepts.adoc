@@ -108,7 +108,7 @@ include::{samplesdir}/dynamic-5-trailer_deactivated.xml[tag=fault,indent=0]
   pictogram table:
 ** the table is identified by the static publication in the element `pictogramCodeListIdentifier`,
 ** the pictogram table (identifier `cz-pictogram-code-list-v1.1`) is in the workbook
-   `cz-pictogram-code-list.xlsx` (part of the specification package `{schema-uri}.zip`, folder `res`).
+   `cz-pictogram-code-list.xlsx` (part of the specification package `{spec-zip}`, folder `res`).
 * The table serves *only for explanation* (how a particular symbol was coded); whether to use it is up to
   the subscriber.
 * Text display areas do not refer to a phrase table – phrases are not coded; the content is described by
@@ -124,6 +124,36 @@ include::{samplesdir}/dynamic-5-trailer_deactivated.xml[tag=fault,indent=0]
   `https://mobilitydata.rsd.cz/VMS/C972FEAC-E862-44D4-B029-C037B27086BA/1/1`.
 * Links to the graphical representation of the whole controller (static) and of the whole VMS (dynamic) –
   without the area index – are in the static publication.
+
+[[zpracovani]]
+=== Processing by the consumer
+
+* *Matching:* the controller status is matched with the controller of the static publication
+  `x-format:cz-ndic_d2-vms-table-v1.3` by the table and controller identifier and version, the VMS by `@vmsIndex`
+  and the display area by `@displayAreaIndex`; if the status refers to a version the consumer does not have, the
+  consumer loads the current table.
+* *Publication scope:* the publication contains all controllers or only the changed ones; a controller is always
+  given as a whole structure, so the consumer replaces the whole controller status and a controller missing from
+  the publication keeps its last status.
+* *Override:* `vmsDynamicConfiguration` and `vmsLocationOverride` replace the configuration or the location from
+  the static publication as a whole.
+* *Deactivation:* a controller with `vmsControllerFault` = `_extended` and `@_extendedValue` according to
+  <<tab-faultIdentifier>> is inactive; a status of the same version without a fault activates it again
+  (<<life-cycle>>).
+* *Boolean values:* a missing boolean element means that the state is not known, not the value "false".
+include::{kitdir}/shared/en/zpracovani.adoc[]
+
+[[validace]]
+=== Validation
+
+include::{kitdir}/shared/en/validace.adoc[]
+* a reference to an existing table and controller of the static publication including the version; at most one
+  version of each controller active in the dynamic publication (<<life-cycle>>),
+* at most one VMS message with index 1 in each VMS (no cycling),
+* the controller `statusUpdateTime` equal to the latest `timeLastSet` of its VMSs,
+* deactivation: `vmsControllerFault` = `_extended`, `@_extendedValue` according to <<tab-faultIdentifier>> and
+  `faultLastUpdateTime`,
+* cardinalities restricted by NDIC rules (dark blue in the element tables).
 
 === VMS location
 

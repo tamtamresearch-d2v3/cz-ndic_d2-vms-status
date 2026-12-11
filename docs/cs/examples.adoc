@@ -8,7 +8,7 @@ publikací. Každý příklad obsahuje:
 * jednu či více dynamických publikací (tento formát, vzorky `dynamic-…`) popisujících, co je na VMS
   aktuálně zobrazeno.
 
-Vzorky dynamické publikace jsou součástí balíčku specifikace `{schema-uri}.zip` (adresář `samples`), vzorky
+Vzorky dynamické publikace jsou součástí balíčku specifikace `{spec-zip}` (adresář `samples`), vzorky
 statické publikace balíčku formátu `x-format:cz-ndic_d2-vms-table-v1.3`.
 
 === Informační (polo)portál se ZPI
