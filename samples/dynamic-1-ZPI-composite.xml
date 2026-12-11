@@ -7,7 +7,7 @@
  x       x   PIT, line 3      x    x 
  x=======x====================x    x 
  -->
-<d2:payload xmlns:vms="http://datex2.eu/schema/3/vms" xmlns:d2="http://datex2.eu/schema/3/d2Payload" xmlns:loc="http://datex2.eu/schema/3/locationReferencing" xmlns:com="http://datex2.eu/schema/3/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" modelBaseVersion="3" xsi:type="vms:VmsPublication" xsi:schemaLocation="http://datex2.eu/schema/3/d2Payload ../schema/DATEXII_3_D2Payload.xsd" lang="cs" profileName="cz-ndic_d2-vms-status" profileVersion="1.2">
+<d2:payload xmlns:vms="http://datex2.eu/schema/3/vms" xmlns:d2="http://datex2.eu/schema/3/d2Payload" xmlns:loc="http://datex2.eu/schema/3/locationReferencing" xmlns:com="http://datex2.eu/schema/3/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" modelBaseVersion="3" xsi:type="vms:VmsPublication" lang="cs" profileName="cz-ndic_d2-vms-status" profileVersion="1.2">
   <com:feedType>x-source:cz-ndic_d2-vms-status-fixed-v3</com:feedType>
   <com:publicationTime>2026-10-01T18:45:00+02:00</com:publicationTime>
   <com:publicationCreator>
@@ -20,8 +20,8 @@
   </vms:headerInformation>
   <!-- vmsControllerStatus per one dynamic sign -->
   <vms:vmsControllerStatus>
-    <vms:vmsControllerTableReference id="CzechVmsTable-fixedVms" targetClass="vms:VmsControllerTable" version="260601"/>
-    <vms:vmsControllerReference id="C972FEAC-E862-44D4-B029-C037B27086BA" targetClass="vms:VmsController" version="260601"/>
+    <vms:vmsControllerTableReference id="CzechVmsTable-fixedVms" targetClass="vms:VmsControllerTable" version="251201"/>
+    <vms:vmsControllerReference id="C972FEAC-E862-44D4-B029-C037B27086BA" targetClass="vms:VmsController" version="251201"/>
     <vms:statusUpdateTime>2026-10-01T16:05:00+02:00</vms:statusUpdateTime>
     <!-- dynamic setting of PDZ -->
     <vms:vmsStatus vmsIndex="1">

@@ -14,8 +14,8 @@
   </vms:headerInformation>
   <vms:vmsControllerStatus>
     <!-- tag::controller[] -->
-    <vms:vmsControllerTableReference id="CzechVmsTable-fixedVms" targetClass="vms:VmsControllerTable" version="260601"/>
-    <vms:vmsControllerReference id="C972FEAC-E862-44D4-B029-C037B27086BA" targetClass="vms:VmsController" version="260601"/>
+    <vms:vmsControllerTableReference id="CzechVmsTable-fixedVms" targetClass="vms:VmsControllerTable" version="251201"/>
+    <vms:vmsControllerReference id="C972FEAC-E862-44D4-B029-C037B27086BA" targetClass="vms:VmsController" version="251201"/>
     <vms:statusUpdateTime>2025-11-09T13:21:15+01:00</vms:statusUpdateTime>
     <!-- end::controller[] -->
     <vms:vmsStatus vmsIndex="1">

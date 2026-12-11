@@ -30,7 +30,7 @@ image::ex-02.png[Poloportál se ZPI,width=600]
 
 Skutečný stav z dat NDIC (9. 11. 2025): piktogram A15 (práce na silnici) a text „ulice Wilsonova“,
 „⇒ Muzeum“, „práce na silnici“; blikače zapnuty. Verze odkazu na tabulku je sjednocena se vzorkem
-tabulky (`260601`).
+tabulky (`251201`).
 
 .dynamic-1-ZPI.xml
 [%collapsible]

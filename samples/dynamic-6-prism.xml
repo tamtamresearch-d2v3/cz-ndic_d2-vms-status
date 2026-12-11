@@ -13,8 +13,8 @@
     <com:informationStatus>real</com:informationStatus>
   </vms:headerInformation>
   <vms:vmsControllerStatus>
-    <vms:vmsControllerTableReference id="CzechVmsTable-fixedVms" targetClass="vms:VmsControllerTable" version="260601"/>
-    <vms:vmsControllerReference id="D3-150-cb-p1" targetClass="vms:VmsController" version="260601"/>
+    <vms:vmsControllerTableReference id="CzechVmsTable-fixedVms" targetClass="vms:VmsControllerTable" version="251201"/>
+    <vms:vmsControllerReference id="D3-150-cb-p1" targetClass="vms:VmsController" version="251201"/>
     <vms:statusUpdateTime>2026-09-21T03:19:50+02:00</vms:statusUpdateTime>
     <vms:vmsStatus vmsIndex="1">
       <vms:vmsStatus>

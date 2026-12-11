@@ -32,7 +32,7 @@ image::ex-02.png[Cantilever with ZPI,width=600]
 
 A real state from NDIC data (9 Nov 2025): pictogram A15 (roadworks) and the text "ulice Wilsonova"
 (Wilsonova street), "⇒ Muzeum" (⇒ Museum), "práce na silnici" (roadworks); flashers on. The version of
-the table reference is aligned with the table sample (`260601`).
+the table reference is aligned with the table sample (`251201`).
 
 .dynamic-1-ZPI.xml
 [%collapsible]
