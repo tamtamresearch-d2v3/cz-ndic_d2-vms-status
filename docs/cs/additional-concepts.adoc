@@ -145,6 +145,7 @@ include::{kitdir}/shared/cs/validace.adoc[]
 * odkaz na existující tabulku a řadič aktuální nebo bezprostředně předchozí statické publikace včetně verze; v dynamické publikaci aktivní nejvýše jedna
   verze každého řadiče – ověřuje se v posloupnosti publikací (<<life-cycle>>),
 * v každé VMS nejvýše jedna zpráva VMS s indexem 1 (bez cyklování),
+* u řadiče tabulky `CzechVmsTable-mobileVms` bez polohy ve statické publikaci má každá aktivní VMS `vmsLocationOverride`,
 * `statusUpdateTime` u každého řadiče kromě deaktivovaného (<<rozsah>>),
 * deaktivace: `vmsControllerFault` = `_extended`, `@_extendedValue` podle <<tab-faultIdentifier>>
   a `faultLastUpdateTime`.
