@@ -62,12 +62,9 @@ include::{samplesdir}/dynamic-5-trailer.xml[tag=dynamic-config,indent=0]
 ==== Životní cyklus řadiče
 
 * V dynamické publikaci je aktivní vždy jen jedna verze každého řadiče (`vms:VmsController`).
-* Přechod na novou verzi řadiče:
-** původní verze řadiče se nejprve deaktivuje,
-** poté se zveřejní stav nové verze.
-* Nová verze, která vznikla jen s novým vydáním sítě Global Network (beze změny řadiče), se nedeaktivuje:
+* Nová verze řadiče vzniká jen s novým vydáním sítě Global Network (verze odpovídá vydání sítě) a nedeaktivuje se:
   dynamická publikace od platnosti nové tabulky odkazuje rovnou na novou verzi. Deaktivace platí jen pro
-  změnu řadiče (přesun, změna rozložení) a pro jeho odstavení.
+  odstavení řadiče a pro přesun vozíku.
 * Deaktivace může sloužit i k úplnému odstavení značky.
 
 ==== Deaktivace a reaktivace řadiče
@@ -150,7 +147,8 @@ include::{kitdir}/shared/cs/validace.adoc[]
 
 * Pevně umístěné značky:
 ** poloha se popisuje vždy ve *statické publikaci*,
-** při trvalé změně polohy se vydá nová verze řadiče s aktualizovaným popisem polohy.
+** trvalá změna polohy se do statické publikace promítne s nejbližším vydáním sítě Global Network; do té doby
+   ji nese `vmsLocationOverride`.
 * Vozíky a přenosné značky:
 ** ve stavu VMS (`vmsStatus`) se uvádí element `vmsLocationOverride` s aktuální polohou (geografickou
    i vůči jízdnímu pruhu a pásu); struktura je shodná s `vmsLocation` ve statické publikaci,
@@ -164,8 +162,7 @@ include::{kitdir}/shared/cs/validace.adoc[]
 ** pohybující se mobilní VMS (na vozíku).
 * Tyto změny se řeší zcela v dynamické publikaci pomocí `vmsLocationOverride`; nevzniká nová verze řadiče.
 * Při trvalejším umístění mobilní VMS (déle než 6 měsíců) lze kvůli optimalizaci přenášených dat vytvořit
-  novou statickou verzi s aktualizovaným popisem polohy; nakládání s původními verzemi popisuje
-  <<life-cycle>>.
+  s nejbližším vydáním sítě Global Network novou statickou verzi s aktualizovaným popisem polohy (<<life-cycle>>).
 * Přesun mobilní VMS (vozíku):
 ** při odstranění z původního místa se v dynamické publikaci deaktivuje; statická publikace se nemění,
 ** při přistavení na nové místo se v dynamické publikaci reaktivuje.

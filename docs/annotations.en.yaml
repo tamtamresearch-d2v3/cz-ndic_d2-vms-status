@@ -17,11 +17,11 @@ VmsPublication:
     ndic: Status of the whole controller; always contains the status of all VMS of the controller.
 VmsControllerStatus:
   vmsControllerTableReference:
-    ndic: Identifier and version of the table in the static publication (the version changes only in exceptional
-      cases).
+    ndic: Identifier and version of the table in the static publication (the version corresponds to the
+      Global Network release).
   vmsControllerReference:
-    ndic: Identifier and version of the controller in the static publication (the version changes when the configuration
-      or location changes).
+    ndic: Identifier and version of the controller in the static publication (the version corresponds to the
+      Global Network release).
   statusUpdateTime:
     ndic: Controller update time = the latest `timeLastSet` of its VMS. Not given only when the controller is deactivated;
       the time is then in `vmsControllerFault`.

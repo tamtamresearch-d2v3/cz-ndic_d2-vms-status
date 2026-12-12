@@ -65,12 +65,10 @@ include::{samplesdir}/dynamic-5-trailer.xml[tag=dynamic-config,indent=0]
 ==== Controller life cycle
 
 * In the dynamic publication only one version of each controller (`vms:VmsController`) is active at any time.
-* Transition to a new controller version:
-** the original controller version is deactivated first,
-** then the status of the new version is published.
-* A new version created only by a new Global Network release (without a change of the controller) is not
-  deactivated: from the validity of the new table the dynamic publication refers directly to the new version.
-  Deactivation applies only to a change of the controller (relocation, layout change) and to its withdrawal.
+* A new controller version is created only with a new Global Network release (the version corresponds to the
+  network release) and is not deactivated:
+  from the validity of the new table the dynamic publication refers directly to the new version.
+  Deactivation applies only to the withdrawal of the controller and to the relocation of a trailer.
 * Deactivation can also be used to take a sign out of service completely.
 
 ==== Controller deactivation and reactivation
@@ -158,8 +156,8 @@ include::{kitdir}/shared/en/validace.adoc[]
 
 * Fixed signs:
 ** the location is always described in the *static publication*,
-** on a permanent change of location a new controller version with an updated location description is
-   issued.
+** a permanent change of location is reflected in the static publication with the next Global Network release;
+   until then it is carried by `vmsLocationOverride`.
 * Trailers and portable signs:
 ** the VMS status (`vmsStatus`) contains the element `vmsLocationOverride` with the current location
    (geographic and relative to lanes and carriageway); its structure is the same as `vmsLocation` in the
@@ -175,8 +173,8 @@ include::{kitdir}/shared/en/validace.adoc[]
 * These changes are handled entirely in the dynamic publication with `vmsLocationOverride`; no new
   controller version is created.
 * When a mobile VMS stays in place longer (more than 6 months), a new static version with an updated
-  location description may be created to reduce the transferred data; the handling of the original
-  versions is described in <<life-cycle>>.
+  location description may be created with the next Global Network release to reduce the transferred data
+  (<<life-cycle>>).
 * Relocation of a mobile VMS (trailer):
 ** when it is removed from the original place, it is deactivated in the dynamic publication; the static
    publication does not change,

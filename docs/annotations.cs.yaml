@@ -23,9 +23,9 @@ VmsPublication:
     ndic: Stav celého řadiče; obsahuje vždy stav všech VMS daného řadiče.
 VmsControllerStatus:
   vmsControllerTableReference:
-    ndic: Identifikátor a verze tabulky ve statické publikaci (verze se mění jen ve výjimečných případech).
+    ndic: Identifikátor a verze tabulky ve statické publikaci (verze odpovídá vydání sítě Global Network).
   vmsControllerReference:
-    ndic: Identifikátor a verze řadiče ve statické publikaci (verze se mění při změně konfigurace či polohy).
+    ndic: Identifikátor a verze řadiče ve statické publikaci (verze odpovídá vydání sítě Global Network).
   statusUpdateTime:
     ndic: Čas aktualizace řadiče = nejvyšší `timeLastSet` jeho VMS. Neuvádí se jen při deaktivaci řadiče,
       kdy je čas v `vmsControllerFault`.
