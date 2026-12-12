@@ -149,4 +149,4 @@ Carriageway:
   lane:
     card: 1..1
     ndic: '`laneNumber` (1 = první pruh zprava, 0 = zpevněná krajnice), řídí-li VMS jízdní pruh, nebo
-      `laneUsage` = `allLanesCompleteCarriageway`, platí-li pro celý jízdní pás.'
+      `laneUsage` = `allLanesCompleteCarriageway`, platí-li pro celý jízdní pás. Hodnota 0 (zpevněná krajnice) je národní konvence mimo definici modelu.'

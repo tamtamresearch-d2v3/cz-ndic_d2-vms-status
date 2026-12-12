@@ -147,4 +147,4 @@ Carriageway:
   lane:
     card: 1..1
     ndic: '`laneNumber` (1 = first lane from the right, 0 = hard shoulder) if the VMS controls a lane, or `laneUsage`
-      = `allLanesCompleteCarriageway` if it applies to the whole carriageway.'
+      = `allLanesCompleteCarriageway` if it applies to the whole carriageway. The value 0 (hard shoulder) is a national convention outside the model definition.'
