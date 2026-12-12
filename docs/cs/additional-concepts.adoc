@@ -63,7 +63,7 @@ include::{samplesdir}/dynamic-5-trailer.xml[tag=dynamic-config,indent=0]
 
 * V dynamické publikaci je aktivní vždy jen jedna verze každého řadiče (`vms:VmsController`).
 * Nová verze řadiče vzniká jen s novým vydáním sítě Global Network (verze odpovídá vydání sítě) a nedeaktivuje se:
-  dynamická publikace od platnosti nové tabulky odkazuje rovnou na novou verzi. Deaktivace platí jen pro
+  dynamická publikace od vydání nové tabulky odkazuje rovnou na novou verzi. Deaktivace platí jen pro
   odstavení řadiče a pro přesun vozíku.
 * Deaktivace může sloužit i k úplnému odstavení značky.
 
@@ -123,6 +123,7 @@ include::{samplesdir}/dynamic-5-trailer_deactivated.xml[tag=fault,indent=0]
 * *Párování:* stav řadiče se páruje s řadičem statické publikace `x-format:cz-ndic_d2-vms-table-v1.3` podle
   identifikátoru a verze tabulky a řadiče, VMS podle `@vmsIndex` a činná plocha podle `@displayAreaIndex`;
   odkazuje-li stav na verzi, kterou odběratel nemá, načte aktuální tabulku.
+* *Verze odkazu:* NDIC vydá novou verzi statické publikace dříve, než na ni začnou odkazovat zprávy; od jejího vydání odkazují nově vygenerované zprávy jen na ni. Odběratel si kromě aktuální statické publikace ponechá i předchozí a odkaz páruje přesně podle identifikátoru a verze nejprve v aktuální, potom v předchozí. Nenajde-li ho, načte jednou aktuální statickou publikaci; nenajde-li ho ani potom, tuto část zprávy přeskočí – zpráva tím není chybná. Předchozí publikaci zahodí, jakmile zprávy odkazují jen na verze z aktuální. Stav nové verze řadiče nahrazuje stav jeho starších verzí.
 * *Rozsah publikace:* publikace obsahuje všechny řadiče, nebo jen změněné; řadič je vždy celou strukturou, takže
   odběratel nahradí celý stav řadiče a řadič, který v publikaci chybí, si ponechá poslední stav.
 * *Přetížení:* `vmsDynamicConfiguration` a `vmsLocationOverride` nahrazují konfiguraci, resp. polohu ze statické
@@ -136,7 +137,7 @@ include::{kitdir}/shared/cs/zpracovani.adoc[]
 === Validace
 
 include::{kitdir}/shared/cs/validace.adoc[]
-* odkaz na existující tabulku a řadič statické publikace včetně verze; v dynamické publikaci aktivní nejvýše jedna
+* odkaz na existující tabulku a řadič aktuální nebo bezprostředně předchozí statické publikace včetně verze; v dynamické publikaci aktivní nejvýše jedna
   verze každého řadiče (<<life-cycle>>),
 * v každé VMS nejvýše jedna zpráva VMS s indexem 1 (bez cyklování),
 * `statusUpdateTime` řadiče rovný nejvyššímu `timeLastSet` jeho VMS,
