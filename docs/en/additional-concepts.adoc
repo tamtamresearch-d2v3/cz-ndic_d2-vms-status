@@ -1,10 +1,10 @@
 == Other important aspects
 
+[[rozsah]]
 === Publication scope
 
-* The publication contains either:
-** all relevant controllers, or
-** only the controllers that have changed.
+* The publication always contains all controllers of the table whose version is active.
+* The consumer considers the status of a controller whose `statusUpdateTime` is older than 15{nbsp}minutes unknown.
 * A controller is always given with its whole structure, even if only one element has changed; the other
   parts keep their original times.
 * `publicationTime` is the time the publication was generated; it changes with every generated publication,
@@ -131,9 +131,13 @@ include::{samplesdir}/dynamic-5-trailer_deactivated.xml[tag=fault,indent=0]
   and the display area by `@displayAreaIndex`; if the status refers to a version the consumer does not have, the
   consumer loads the current table.
 * *Reference version:* NDIC issues a new version of the static publication before messages start to refer to it; from its issue, newly generated messages refer only to it. Besides the current static publication the consumer keeps the previous one and matches a reference exactly by identifier and version, first in the current and then in the previous one. If it is not found, the consumer loads the current static publication once; if it is still not found, that part of the message is skipped – the message is not erroneous because of it. The previous publication is discarded as soon as messages refer only to versions of the current one. The status of a new controller version replaces the status of its older versions.
-* *Publication scope:* the publication contains all controllers or only the changed ones; a controller is always
-  given as a whole structure, so the consumer replaces the whole controller status and a controller missing from
-  the publication keeps its last status.
+* *Publication scope:* the publication always contains all controllers of the table whose version is active; a
+  controller is always given as a whole structure, so the consumer replaces the whole controller status. The
+  consumer considers the status of a controller whose `statusUpdateTime` is older than 15{nbsp}minutes unknown
+  (<<rozsah>>).
+* *Missing object:* a controller of the table missing from the publication has no current status (<<rozsah>>).
+* *Controller removal:* before removing a controller from the table NDIC deactivates it (`vmsControllerDeactivated`);
+  the status of a controller that is not in the table is skipped by the consumer.
 * *Override:* `vmsDynamicConfiguration` and `vmsLocationOverride` replace the configuration or the location from
   the static publication as a whole.
 * *Deactivation:* a controller with `vmsControllerFault` = `_extended` and `@_extendedValue` according to
@@ -147,7 +151,8 @@ include::{kitdir}/shared/en/zpracovani.adoc[]
 
 include::{kitdir}/shared/en/validace.adoc[]
 * a reference to an existing table and controller of the current or the immediately preceding static publication including the version; at most one
-  version of each controller active in the dynamic publication (<<life-cycle>>),
+  version of each controller active in the dynamic publication – checked in the sequence of publications
+  (<<life-cycle>>),
 * at most one VMS message with index 1 in each VMS (no cycling),
 * the controller `statusUpdateTime` equal to the latest `timeLastSet` of its VMSs,
 * deactivation: `vmsControllerFault` = `_extended`, `@_extendedValue` according to <<tab-faultIdentifier>> and

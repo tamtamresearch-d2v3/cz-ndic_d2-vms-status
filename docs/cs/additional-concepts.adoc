@@ -1,10 +1,10 @@
 == Další důležité aspekty
 
+[[rozsah]]
 === Rozsah publikace
 
-* Publikace obsahuje buď:
-** všechny relevantní řadiče, nebo
-** jen řadiče, které se změnily.
+* Publikace obsahuje vždy všechny řadiče tabulky, jejichž verze je aktivní.
+* Stav řadiče, jehož `statusUpdateTime` je starší než 15{nbsp}minut, odběratel považuje za neznámý.
 * Řadič se uvádí vždy celou strukturou, i když se změnil jediný element; ostatní části nesou původní časy.
 * `publicationTime` je čas vygenerování publikace; mění se s každým vygenerováním, i když se obsah
   nezměnil.
@@ -124,8 +124,12 @@ include::{samplesdir}/dynamic-5-trailer_deactivated.xml[tag=fault,indent=0]
   identifikátoru a verze tabulky a řadiče, VMS podle `@vmsIndex` a činná plocha podle `@displayAreaIndex`;
   odkazuje-li stav na verzi, kterou odběratel nemá, načte aktuální tabulku.
 * *Verze odkazu:* NDIC vydá novou verzi statické publikace dříve, než na ni začnou odkazovat zprávy; od jejího vydání odkazují nově vygenerované zprávy jen na ni. Odběratel si kromě aktuální statické publikace ponechá i předchozí a odkaz páruje přesně podle identifikátoru a verze nejprve v aktuální, potom v předchozí. Nenajde-li ho, načte jednou aktuální statickou publikaci; nenajde-li ho ani potom, tuto část zprávy přeskočí – zpráva tím není chybná. Předchozí publikaci zahodí, jakmile zprávy odkazují jen na verze z aktuální. Stav nové verze řadiče nahrazuje stav jeho starších verzí.
-* *Rozsah publikace:* publikace obsahuje všechny řadiče, nebo jen změněné; řadič je vždy celou strukturou, takže
-  odběratel nahradí celý stav řadiče a řadič, který v publikaci chybí, si ponechá poslední stav.
+* *Rozsah publikace:* publikace obsahuje vždy všechny řadiče tabulky, jejichž verze je aktivní; řadič je vždy celou
+  strukturou, takže odběratel nahradí celý stav řadiče. Stav řadiče, jehož `statusUpdateTime` je starší než
+  15{nbsp}minut, odběratel považuje za neznámý (<<rozsah>>).
+* *Chybějící objekt:* řadič tabulky, který v publikaci chybí, nemá aktuální stav (<<rozsah>>).
+* *Zrušení řadiče:* před vyřazením z tabulky NDIC řadič deaktivuje (`vmsControllerDeactivated`); stav řadiče, který
+  v tabulce není, odběratel přeskočí.
 * *Přetížení:* `vmsDynamicConfiguration` a `vmsLocationOverride` nahrazují konfiguraci, resp. polohu ze statické
   publikace celou.
 * *Deaktivace:* řadič s `vmsControllerFault` = `_extended` a `@_extendedValue` podle <<tab-faultIdentifier>>
@@ -138,7 +142,7 @@ include::{kitdir}/shared/cs/zpracovani.adoc[]
 
 include::{kitdir}/shared/cs/validace.adoc[]
 * odkaz na existující tabulku a řadič aktuální nebo bezprostředně předchozí statické publikace včetně verze; v dynamické publikaci aktivní nejvýše jedna
-  verze každého řadiče (<<life-cycle>>),
+  verze každého řadiče – ověřuje se v posloupnosti publikací (<<life-cycle>>),
 * v každé VMS nejvýše jedna zpráva VMS s indexem 1 (bez cyklování),
 * `statusUpdateTime` řadiče rovný nejvyššímu `timeLastSet` jeho VMS,
 * deaktivace: `vmsControllerFault` = `_extended`, `@_extendedValue` podle <<tab-faultIdentifier>>
