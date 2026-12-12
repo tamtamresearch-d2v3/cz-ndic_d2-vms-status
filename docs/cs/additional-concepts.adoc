@@ -8,8 +8,8 @@
 * Řadič se uvádí vždy celou strukturou, i když se změnil jediný element; ostatní části nesou původní časy.
 * `publicationTime` je čas vygenerování publikace; mění se s každým vygenerováním, i když se obsah
   nezměnil.
-* Aktuálnost stavu řadiče (`statusUpdateTime`) je dána nejvyšší hodnotou času nastavení (`timeLastSet`)
-  jednotlivých VMS daného řadiče.
+* `statusUpdateTime` je čas poslední aktualizace stavu řadiče ze zdroje (obnovuje se i beze změny stavu).
+  Neuvádí se jen u deaktivovaného řadiče.
 
 === Konfigurace VMS
 
@@ -145,7 +145,7 @@ include::{kitdir}/shared/cs/validace.adoc[]
 * odkaz na existující tabulku a řadič aktuální nebo bezprostředně předchozí statické publikace včetně verze; v dynamické publikaci aktivní nejvýše jedna
   verze každého řadiče – ověřuje se v posloupnosti publikací (<<life-cycle>>),
 * v každé VMS nejvýše jedna zpráva VMS s indexem 1 (bez cyklování),
-* `statusUpdateTime` řadiče rovný nejvyššímu `timeLastSet` jeho VMS,
+* `statusUpdateTime` u každého řadiče kromě deaktivovaného (<<rozsah>>),
 * deaktivace: `vmsControllerFault` = `_extended`, `@_extendedValue` podle <<tab-faultIdentifier>>
   a `faultLastUpdateTime`.
 

@@ -27,7 +27,7 @@ VmsControllerStatus:
   vmsControllerReference:
     ndic: Identifikátor a verze řadiče ve statické publikaci (verze odpovídá vydání sítě Global Network).
   statusUpdateTime:
-    ndic: Čas aktualizace řadiče = nejvyšší `timeLastSet` jeho VMS. Neuvádí se jen při deaktivaci řadiče,
+    ndic: Čas poslední aktualizace stavu řadiče ze zdroje (obnovuje se i beze změny stavu). Neuvádí se jen při deaktivaci řadiče,
       kdy je čas v `vmsControllerFault`.
   vmsStatus:
     ndic: Vynechává se jen při deaktivaci řadiče.

@@ -23,7 +23,7 @@ VmsControllerStatus:
     ndic: Identifier and version of the controller in the static publication (the version corresponds to the
       Global Network release).
   statusUpdateTime:
-    ndic: Controller update time = the latest `timeLastSet` of its VMS. Not given only when the controller is deactivated;
+    ndic: Time of the last update of the controller status from the source (renewed even without a change of the status). Not given only when the controller is deactivated;
       the time is then in `vmsControllerFault`.
   vmsStatus:
     ndic: Omitted only when the controller is deactivated.

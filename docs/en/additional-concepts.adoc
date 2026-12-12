@@ -9,8 +9,8 @@
   parts keep their original times.
 * `publicationTime` is the time the publication was generated; it changes with every generated publication,
   even if the content has not changed.
-* The currency of the controller status (`statusUpdateTime`) is given by the latest setting time
-  (`timeLastSet`) of the individual VMS of the controller.
+* `statusUpdateTime` is the time of the last update of the controller status from the source (it is renewed
+  even without a change of the status). It is omitted only for a deactivated controller.
 
 === VMS configuration
 
@@ -155,7 +155,7 @@ include::{kitdir}/shared/en/validace.adoc[]
   version of each controller active in the dynamic publication – checked in the sequence of publications
   (<<life-cycle>>),
 * at most one VMS message with index 1 in each VMS (no cycling),
-* the controller `statusUpdateTime` equal to the latest `timeLastSet` of its VMSs,
+* `statusUpdateTime` for every controller except a deactivated one (<<rozsah>>),
 * deactivation: `vmsControllerFault` = `_extended`, `@_extendedValue` according to <<tab-faultIdentifier>> and
   `faultLastUpdateTime`.
 
