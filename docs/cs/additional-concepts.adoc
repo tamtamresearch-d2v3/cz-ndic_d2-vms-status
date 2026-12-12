@@ -144,8 +144,7 @@ include::{kitdir}/shared/cs/validace.adoc[]
 * v každé VMS nejvýše jedna zpráva VMS s indexem 1 (bez cyklování),
 * `statusUpdateTime` řadiče rovný nejvyššímu `timeLastSet` jeho VMS,
 * deaktivace: `vmsControllerFault` = `_extended`, `@_extendedValue` podle <<tab-faultIdentifier>>
-  a `faultLastUpdateTime`,
-* kardinality zúžené pravidly NDIC (v tabulkách elementů tmavě modře).
+  a `faultLastUpdateTime`.
 
 === Popis polohy VMS
 

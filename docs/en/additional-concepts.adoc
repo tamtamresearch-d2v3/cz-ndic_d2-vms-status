@@ -152,8 +152,7 @@ include::{kitdir}/shared/en/validace.adoc[]
 * at most one VMS message with index 1 in each VMS (no cycling),
 * the controller `statusUpdateTime` equal to the latest `timeLastSet` of its VMSs,
 * deactivation: `vmsControllerFault` = `_extended`, `@_extendedValue` according to <<tab-faultIdentifier>> and
-  `faultLastUpdateTime`,
-* cardinalities restricted by NDIC rules (dark blue in the element tables).
+  `faultLastUpdateTime`.
 
 === VMS location
 
