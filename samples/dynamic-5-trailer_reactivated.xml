@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<d2:payload xmlns:d2="http://datex2.eu/schema/3/d2Payload" xmlns:vms="http://datex2.eu/schema/3/vms" xmlns:loc="http://datex2.eu/schema/3/locationReferencing" xmlns:com="http://datex2.eu/schema/3/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="vms:VmsPublication" lang="cs" modelBaseVersion="3" profileName="cz-ndic_d2-vms-status" profileVersion="1.2">
+  <com:feedType>x-source:cz-ndic_d2-vms-status-mobile-v3</com:feedType>
+  <com:publicationTime>2026-10-02T06:05:12+02:00</com:publicationTime>
+  <com:publicationCreator>
+    <com:country>cz</com:country>
+    <com:nationalIdentifier>NDIC</com:nationalIdentifier>
+  </com:publicationCreator>
+  <vms:headerInformation>
+    <com:confidentiality>noRestriction</com:confidentiality>
+    <com:informationStatus>real</com:informationStatus>
+  </vms:headerInformation>
+  <vms:vmsControllerStatus>
+    <vms:vmsControllerTableReference id="CzechVmsTable-mobileVms" targetClass="vms:VmsControllerTable" version="260601"/>
+    <vms:vmsControllerReference id="63F8AFE2-8AC2-403A-BBE9-BB0A6A729AA2" targetClass="vms:VmsController" version="260601"/>
+    <vms:statusUpdateTime>2026-10-02T06:04:30+02:00</vms:statusUpdateTime>
+    <vms:vmsStatus vmsIndex="1">
+      <vms:vmsStatus>
+        <vms:flashingLightsOn>false</vms:flashingLightsOn>
+        <vms:workingStatus>working</vms:workingStatus>
+        <vms:vmsDynamicConfiguration>
+          <vms:numberOfDisplayAreas>2</vms:numberOfDisplayAreas>
+          <vms:displayArea displayAreaIndex="1">
+            <vms:displayArea xsi:type="vms:PictogramDisplayArea">
+              <vms:positionXAbsolute>inTheMiddle</vms:positionXAbsolute>
+              <vms:positionYAbsolute>atTop</vms:positionYAbsolute>
+              <vms:pictogramCodeListIdentifier>cz-pictogram-code-list-v1.1</vms:pictogramCodeListIdentifier>
+            </vms:displayArea>
+          </vms:displayArea>
+          <vms:displayArea displayAreaIndex="2">
+            <vms:displayArea xsi:type="vms:TextDisplayArea">
+              <vms:positionXAbsolute>inTheMiddle</vms:positionXAbsolute>
+              <vms:positionYRelativeToPrevious>alignedOnTheBottomSide</vms:positionYRelativeToPrevious>
+              <vms:maxNumberOfRows>2</vms:maxNumberOfRows>
+            </vms:displayArea>
+          </vms:displayArea>
+        </vms:vmsDynamicConfiguration>
+        <vms:vmsMessage messageIndex="1">
+          <vms:vmsMessage>
+            <vms:messageInformationType>situationWarning</vms:messageInformationType>
+            <vms:timeLastSet>2026-10-02T06:04:30+02:00</vms:timeLastSet>
+            <vms:displayAreaSettings displayAreaIndex="1">
+              <vms:displayAreaSettings xsi:type="vms:PictogramDisplay">
+                <vms:isBlank>false</vms:isBlank>
+                <vms:legallyBinding>false</vms:legallyBinding>
+                <vms:pictogramDisplayUrl>https://mobilitydata.rsd.cz/VMS/63F8AFE2-8AC2-403A-BBE9-BB0A6A729AA2/1/1</vms:pictogramDisplayUrl>
+                <vms:pictogram xsi:type="vms:RegularPictogram">
+                  <vms:customPictogramCode>A15</vms:customPictogramCode>
+                  <vms:pictogramInInverseColour>true</vms:pictogramInInverseColour>
+                  <vms:pictogramInformationType>warning</vms:pictogramInformationType>
+                  <vms:gddStructure>
+                    <vms:gddPictogramIdentification>
+                      <vms:country>cz</vms:country>
+                      <vms:serviceCategory>dangerWarning</vms:serviceCategory>
+                      <vms:pictogramCategoryCode>348</vms:pictogramCategoryCode>
+                    </vms:gddPictogramIdentification>
+                  </vms:gddStructure>
+                  <vms:presenceOfRedTriangle>true</vms:presenceOfRedTriangle>
+                </vms:pictogram>
+              </vms:displayAreaSettings>
+            </vms:displayAreaSettings>
+            <vms:displayAreaSettings displayAreaIndex="2">
+              <vms:displayAreaSettings xsi:type="vms:TextDisplay">
+                <vms:isBlank>false</vms:isBlank>
+                <vms:legallyBinding>false</vms:legallyBinding>
+                <vms:textImageUrl>https://mobilitydata.rsd.cz/VMS/63F8AFE2-8AC2-403A-BBE9-BB0A6A729AA2/1/2</vms:textImageUrl>
+                <vms:textLine lineIndex="1">
+                  <vms:textLine lineLanguage="cs">
+                    <vms:textLine>EXIT 196</vms:textLine>
+                    <vms:lineColour>white</vms:lineColour>
+                    <vms:isExactTextOnSign>false</vms:isExactTextOnSign>
+                  </vms:textLine>
+                </vms:textLine>
+                <vms:textLine lineIndex="2">
+                  <vms:textLine lineLanguage="cs">
+                    <vms:textLine>stavební práce</vms:textLine>
+                    <vms:lineColour>white</vms:lineColour>
+                    <vms:isExactTextOnSign>true</vms:isExactTextOnSign>
+                  </vms:textLine>
+                </vms:textLine>
+              </vms:displayAreaSettings>
+            </vms:displayAreaSettings>
+          </vms:vmsMessage>
+        </vms:vmsMessage>
+        <vms:vmsLocationOverride xsi:type="loc:PointLocation">
+          <loc:supplementaryPositionalDescription>
+            <loc:positionOnCarriageway>onTheRight</loc:positionOnCarriageway>
+            <loc:carriageway>
+              <loc:carriageway>mainCarriageway</loc:carriageway>
+              <loc:originalNumberOfLanes>2</loc:originalNumberOfLanes>
+              <loc:lane>
+                <loc:laneUsage>allLanesCompleteCarriageway</loc:laneUsage>
+              </loc:lane>
+            </loc:carriageway>
+            <loc:roadInformation>
+              <loc:roadDestination>Brno</loc:roadDestination>
+              <loc:roadNumber>D1</loc:roadNumber>
+            </loc:roadInformation>
+          </loc:supplementaryPositionalDescription>
+          <loc:pointByCoordinates>
+            <loc:pointCoordinates>
+              <loc:latitude>49.1892535006572</loc:latitude>
+              <loc:longitude>16.8616469635674</loc:longitude>
+            </loc:pointCoordinates>
+          </loc:pointByCoordinates>
+          <loc:pointAlongLinearElement>
+            <loc:directionRelativeAtPoint>opposite</loc:directionRelativeAtPoint>
+            <loc:linearElement>
+              <loc:roadNumber>D1</loc:roadNumber>
+            </loc:linearElement>
+            <loc:distanceAlongLinearElement xsi:type="loc:DistanceFromLinearElementStart">
+              <loc:distanceAlong>214500</loc:distanceAlong>
+            </loc:distanceAlongLinearElement>
+          </loc:pointAlongLinearElement>
+          <loc:pointAlongLinearElement>
+            <loc:directionRelativeAtPoint>aligned</loc:directionRelativeAtPoint>
+            <loc:linearElement xsi:type="loc:LinearElementByCode">
+              <loc:linearElementReferenceModel>CZ-RSD-GlobalNetwork</loc:linearElementReferenceModel>
+              <loc:linearElementReferenceModelVersion>26.06</loc:linearElementReferenceModelVersion>
+              <loc:linearElementIdentifier>3512840</loc:linearElementIdentifier>
+            </loc:linearElement>
+            <loc:distanceAlongLinearElement xsi:type="loc:PercentageDistanceAlongLinearElement">
+              <loc:percentageDistanceAlong>82.88</loc:percentageDistanceAlong>
+            </loc:distanceAlongLinearElement>
+          </loc:pointAlongLinearElement>
+        </vms:vmsLocationOverride>
+      </vms:vmsStatus>
+    </vms:vmsStatus>
+  </vms:vmsControllerStatus>
+</d2:payload>

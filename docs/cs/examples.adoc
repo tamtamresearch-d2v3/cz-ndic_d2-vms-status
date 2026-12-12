@@ -230,6 +230,21 @@ include::{samplesdir}/dynamic-5-trailer_deactivated.xml[tags=**]
 ----
 ====
 
+==== Dynamická publikace „vozík znovu aktivován“
+
+Ukázkový stav: vozík ze vzorku `dynamic-5-trailer_deactivated.xml` znovu aktivovaný stavem téže verze řadiče
+(`260601`) bez `vmsControllerFault`. Stav uvádí `statusUpdateTime`, zobrazení VMS a polohu vozíku ve
+`vmsLocationOverride` (převzaté ze vzorku `dynamic-5-trailer.xml`).
+
+.dynamic-5-trailer_reactivated.xml
+[%collapsible]
+====
+[source,xml]
+----
+include::{samplesdir}/dynamic-5-trailer_reactivated.xml[tags=**]
+----
+====
+
 === Hranolové značky liniového řízení
 
 Dvojice hranolových značek po obou stranách dálnice D3.

@@ -232,6 +232,21 @@ include::{samplesdir}/dynamic-5-trailer_deactivated.xml[tags=**]
 ----
 ====
 
+==== Dynamic publication "trailer reactivated"
+
+Illustrative state: the trailer from the sample `dynamic-5-trailer_deactivated.xml` activated again by a status of
+the same controller version (`260601`) without `vmsControllerFault`. The status gives `statusUpdateTime`, the VMS
+display and the trailer location in `vmsLocationOverride` (taken from the sample `dynamic-5-trailer.xml`).
+
+.dynamic-5-trailer_reactivated.xml
+[%collapsible]
+====
+[source,xml]
+----
+include::{samplesdir}/dynamic-5-trailer_reactivated.xml[tags=**]
+----
+====
+
 === Lane control prism signs
 
 A pair of prism signs on both sides of the D3 motorway.
