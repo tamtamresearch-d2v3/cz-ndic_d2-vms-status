@@ -72,6 +72,7 @@ include::{samplesdir}/dynamic-5-trailer.xml[tag=dynamic-config,indent=0]
 * Verze řadiče se deaktivuje v *dynamické publikaci* elementem `vmsControllerFault`:
 ** `faultLastUpdateTime` s časem deaktivace,
 ** `vmsControllerFault` s hodnotou `_extended` a atributem `@_extendedValue` podle <<tab-faultIdentifier>>.
+* Hodnoty `@_extendedValue` jsou národní rozšíření výčtu `VmsControllerFaultEnum` (mechanismus `_extended` modelu); nejsou součástí normy a jejich seznam je úplný.
 
 [#tab-faultIdentifier]
 .Hodnoty atributu `@_extendedValue`
@@ -133,7 +134,7 @@ include::{samplesdir}/dynamic-5-trailer_deactivated.xml[tag=fault,indent=0]
 * *Přetížení:* `vmsDynamicConfiguration` a `vmsLocationOverride` nahrazují konfiguraci, resp. polohu ze statické
   publikace celou.
 * *Deaktivace:* řadič s `vmsControllerFault` = `_extended` a `@_extendedValue` podle <<tab-faultIdentifier>>
-  je neaktivní; stav téže verze bez poruchy ho znovu aktivuje (<<life-cycle>>).
+  je neaktivní; řadič s jakýmkoli `vmsControllerFault` (i `other` nebo nepopsanou `@_extendedValue`) odběratel považuje za neaktivní a jeho VMS nezobrazuje. Stav téže verze bez poruchy ho znovu aktivuje (<<life-cycle>>).
 * *Logické hodnoty:* chybějící logický element znamená, že stav není znám, nikoli hodnotu „nepravda“.
 include::{kitdir}/shared/cs/zpracovani.adoc[]
 

@@ -77,6 +77,7 @@ include::{samplesdir}/dynamic-5-trailer.xml[tag=dynamic-config,indent=0]
 ** `faultLastUpdateTime` with the time of deactivation,
 ** `vmsControllerFault` with the value `_extended` and the attribute `@_extendedValue` according to
    <<tab-faultIdentifier>>.
+* The `@_extendedValue` values are a national extension of the enumeration `VmsControllerFaultEnum` (the model's `_extended` mechanism); they are not part of the standard and their list is complete.
 
 [#tab-faultIdentifier]
 .Values of the `@_extendedValue` attribute
@@ -141,7 +142,7 @@ include::{samplesdir}/dynamic-5-trailer_deactivated.xml[tag=fault,indent=0]
 * *Override:* `vmsDynamicConfiguration` and `vmsLocationOverride` replace the configuration or the location from
   the static publication as a whole.
 * *Deactivation:* a controller with `vmsControllerFault` = `_extended` and `@_extendedValue` according to
-  <<tab-faultIdentifier>> is inactive; a status of the same version without a fault activates it again
+  <<tab-faultIdentifier>> is inactive; the consumer treats a controller with any `vmsControllerFault` (including `other` or an undescribed `@_extendedValue`) as inactive and does not display its VMS. A status of the same version without a fault activates it again
   (<<life-cycle>>).
 * *Boolean values:* a missing boolean element means that the state is not known, not the value "false".
 include::{kitdir}/shared/en/zpracovani.adoc[]
