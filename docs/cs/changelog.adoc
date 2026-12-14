@@ -17,3 +17,9 @@
    jedna komunikace a jeden údaj o pruhu.
 ** Síť Global Network má `linearElementReferenceModel` = `CZ-RSD-GlobalNetwork` a staničení se uvádí číslem
    komunikace (`roadNumber`) místo modelu `mileage` – shodně se situačními formáty.
+* Změny kandidáta na vydání RC2 proti RC1:
+** Nové podkapitoly Zpracování u odběratele (<<zpracovani>>) a Validace (<<validace>>); odběratel zpracovává jen zprávy s přesnou verzí profilu a zprávu nevalidní proti schématu odmítne celou.
+** Publikace obsahuje vždy všechny řadiče s aktivní verzí; `statusUpdateTime` je čas poslední aktualizace stavu ze zdroje, stav starší než 15{nbsp}minut je neznámý; vazba na `timeLastSet` zrušena.
+** Postup při nové verzi statické publikace: odkaz se páruje v aktuální, pak v předchozí verzi, jinak se část zprávy přeskočí.
+** Řadič s jakoukoli poruchou (`vmsControllerFault`) je neaktivní; hodnoty `@_extendedValue` jsou národní rozšíření výčtu.
+** Verze řadiče se mění jen s vydáním sítě; upřesněna poloha vozíků a `laneNumber` = 0.

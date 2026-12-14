@@ -17,13 +17,13 @@ VmsPublication:
     ndic: Status of the whole controller; always contains the status of all VMS of the controller.
 VmsControllerStatus:
   vmsControllerTableReference:
-    ndic: Identifier and version of the table in the static publication (the version changes only in exceptional
-      cases).
+    ndic: Identifier and version of the table in the static publication (the version corresponds to the
+      Global Network release).
   vmsControllerReference:
-    ndic: Identifier and version of the controller in the static publication (the version changes when the configuration
-      or location changes).
+    ndic: Identifier and version of the controller in the static publication (the version corresponds to the
+      Global Network release).
   statusUpdateTime:
-    ndic: Controller update time = the latest `timeLastSet` of its VMS. Not given only when the controller is deactivated;
+    ndic: Time of the last update of the controller status from the source (renewed even without a change of the status). Not given only when the controller is deactivated;
       the time is then in `vmsControllerFault`.
   vmsStatus:
     ndic: Omitted only when the controller is deactivated.
@@ -147,4 +147,4 @@ Carriageway:
   lane:
     card: 1..1
     ndic: '`laneNumber` (1 = first lane from the right, 0 = hard shoulder) if the VMS controls a lane, or `laneUsage`
-      = `allLanesCompleteCarriageway` if it applies to the whole carriageway.'
+      = `allLanesCompleteCarriageway` if it applies to the whole carriageway. The value 0 (hard shoulder) is a national convention outside the model definition.'

@@ -23,7 +23,7 @@
   <!-- vmsControllerStatus per one dynamic sign -->
   <vms:vmsControllerStatus>
     <vms:vmsControllerTableReference id="CzechVmsTable-fixedVms" targetClass="vms:VmsControllerTable" version="260601"/>
-    <vms:vmsControllerReference id="e2p7j5pc25" targetClass="vms:VmsController" version="260601"/>
+    <vms:vmsControllerReference id="e2p7j5pc26" targetClass="vms:VmsController" version="260601"/>
     <vms:statusUpdateTime>2026-10-01T16:05:00+02:00</vms:statusUpdateTime>
     <!-- dynamic setting of information table with parking occupancy info -->
     <vms:vmsStatus vmsIndex="1">
@@ -38,7 +38,7 @@
               <vms:displayAreaSettings xsi:type="vms:PictogramDisplay">
                 <vms:isBlank>false</vms:isBlank>
                 <vms:legallyBinding>true</vms:legallyBinding>
-                <vms:pictogramDisplayUrl>https://mobilitydata.rsd.cz/VMS/e2p7j5pc25/1/1</vms:pictogramDisplayUrl>
+                <vms:pictogramDisplayUrl>https://mobilitydata.rsd.cz/VMS/e2p7j5pc26/1/1</vms:pictogramDisplayUrl>
                 <vms:pictogram xsi:type="vms:RegularPictogram">
                   <vms:customPictogramCode>ZPI2</vms:customPictogramCode>
                   <vms:pictogramInformationType>generalInformation</vms:pictogramInformationType>
@@ -68,7 +68,7 @@
               <vms:displayAreaSettings xsi:type="vms:TextDisplay">
                 <vms:isBlank>false</vms:isBlank>
                 <vms:legallyBinding>false</vms:legallyBinding>
-                <vms:textImageUrl>https://mobilitydata.rsd.cz/VMS/e2p7j5pc25/1/1</vms:textImageUrl>
+                <vms:textImageUrl>https://mobilitydata.rsd.cz/VMS/e2p7j5pc26/1/1</vms:textImageUrl>
                 <!-- 1st line for more distant parking (in case of sign with more parking) -->
                 <vms:textLine lineIndex="1">
                   <vms:textLine lineLanguage="cs">

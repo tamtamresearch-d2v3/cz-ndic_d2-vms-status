@@ -1,15 +1,15 @@
 == Další důležité aspekty
 
+[[rozsah]]
 === Rozsah publikace
 
-* Publikace obsahuje buď:
-** všechny relevantní řadiče, nebo
-** jen řadiče, které se změnily.
+* Publikace obsahuje vždy všechny řadiče tabulky, jejichž verze je aktivní.
+* Stav řadiče, jehož `statusUpdateTime` je starší než 15{nbsp}minut, odběratel považuje za neznámý.
 * Řadič se uvádí vždy celou strukturou, i když se změnil jediný element; ostatní části nesou původní časy.
 * `publicationTime` je čas vygenerování publikace; mění se s každým vygenerováním, i když se obsah
   nezměnil.
-* Aktuálnost stavu řadiče (`statusUpdateTime`) je dána nejvyšší hodnotou času nastavení (`timeLastSet`)
-  jednotlivých VMS daného řadiče.
+* `statusUpdateTime` je čas poslední aktualizace stavu řadiče ze zdroje (obnovuje se i beze změny stavu).
+  Neuvádí se jen u deaktivovaného řadiče.
 
 === Konfigurace VMS
 
@@ -62,12 +62,9 @@ include::{samplesdir}/dynamic-5-trailer.xml[tag=dynamic-config,indent=0]
 ==== Životní cyklus řadiče
 
 * V dynamické publikaci je aktivní vždy jen jedna verze každého řadiče (`vms:VmsController`).
-* Přechod na novou verzi řadiče:
-** původní verze řadiče se nejprve deaktivuje,
-** poté se zveřejní stav nové verze.
-* Nová verze, která vznikla jen s novým vydáním sítě Global Network (beze změny řadiče), se nedeaktivuje:
-  dynamická publikace od platnosti nové tabulky odkazuje rovnou na novou verzi. Deaktivace platí jen pro
-  změnu řadiče (přesun, změna rozložení) a pro jeho odstavení.
+* Nová verze řadiče vzniká jen s novým vydáním sítě Global Network (verze odpovídá vydání sítě) a nedeaktivuje se:
+  dynamická publikace od vydání nové tabulky odkazuje rovnou na novou verzi. Deaktivace platí jen pro
+  odstavení řadiče a pro přesun vozíku.
 * Deaktivace může sloužit i k úplnému odstavení značky.
 
 ==== Deaktivace a reaktivace řadiče
@@ -75,6 +72,7 @@ include::{samplesdir}/dynamic-5-trailer.xml[tag=dynamic-config,indent=0]
 * Verze řadiče se deaktivuje v *dynamické publikaci* elementem `vmsControllerFault`:
 ** `faultLastUpdateTime` s časem deaktivace,
 ** `vmsControllerFault` s hodnotou `_extended` a atributem `@_extendedValue` podle <<tab-faultIdentifier>>.
+* Hodnoty `@_extendedValue` jsou národní rozšíření výčtu `VmsControllerFaultEnum` (mechanismus `_extended` modelu); nejsou součástí normy a jejich seznam je úplný.
 
 [#tab-faultIdentifier]
 .Hodnoty atributu `@_extendedValue`
@@ -126,12 +124,17 @@ include::{samplesdir}/dynamic-5-trailer_deactivated.xml[tag=fault,indent=0]
 * *Párování:* stav řadiče se páruje s řadičem statické publikace `x-format:cz-ndic_d2-vms-table-v1.3` podle
   identifikátoru a verze tabulky a řadiče, VMS podle `@vmsIndex` a činná plocha podle `@displayAreaIndex`;
   odkazuje-li stav na verzi, kterou odběratel nemá, načte aktuální tabulku.
-* *Rozsah publikace:* publikace obsahuje všechny řadiče, nebo jen změněné; řadič je vždy celou strukturou, takže
-  odběratel nahradí celý stav řadiče a řadič, který v publikaci chybí, si ponechá poslední stav.
+* *Verze odkazu:* NDIC vydá novou verzi statické publikace dříve, než na ni začnou odkazovat zprávy; od jejího vydání odkazují nově vygenerované zprávy jen na ni. Odběratel si kromě aktuální statické publikace ponechá i předchozí a odkaz páruje přesně podle identifikátoru a verze nejprve v aktuální, potom v předchozí. Nenajde-li ho, načte jednou aktuální statickou publikaci; nenajde-li ho ani potom, tuto část zprávy přeskočí – zpráva tím není chybná. Předchozí publikaci zahodí, jakmile zprávy odkazují jen na verze z aktuální. Stav nové verze řadiče nahrazuje stav jeho starších verzí.
+* *Rozsah publikace:* publikace obsahuje vždy všechny řadiče tabulky, jejichž verze je aktivní; řadič je vždy celou
+  strukturou, takže odběratel nahradí celý stav řadiče. Stav řadiče, jehož `statusUpdateTime` je starší než
+  15{nbsp}minut, odběratel považuje za neznámý (<<rozsah>>).
+* *Chybějící objekt:* řadič tabulky, který v publikaci chybí, nemá aktuální stav (<<rozsah>>).
+* *Zrušení řadiče:* před vyřazením z tabulky NDIC řadič deaktivuje (`vmsControllerDeactivated`); stav řadiče, který
+  v tabulce není, odběratel přeskočí.
 * *Přetížení:* `vmsDynamicConfiguration` a `vmsLocationOverride` nahrazují konfiguraci, resp. polohu ze statické
   publikace celou.
 * *Deaktivace:* řadič s `vmsControllerFault` = `_extended` a `@_extendedValue` podle <<tab-faultIdentifier>>
-  je neaktivní; stav téže verze bez poruchy ho znovu aktivuje (<<life-cycle>>).
+  je neaktivní; řadič s jakýmkoli `vmsControllerFault` (i `other` nebo nepopsanou `@_extendedValue`) odběratel považuje za neaktivní a jeho VMS nezobrazuje. Stav téže verze bez poruchy ho znovu aktivuje (<<life-cycle>>).
 * *Logické hodnoty:* chybějící logický element znamená, že stav není znám, nikoli hodnotu „nepravda“.
 include::{kitdir}/shared/cs/zpracovani.adoc[]
 
@@ -139,19 +142,20 @@ include::{kitdir}/shared/cs/zpracovani.adoc[]
 === Validace
 
 include::{kitdir}/shared/cs/validace.adoc[]
-* odkaz na existující tabulku a řadič statické publikace včetně verze; v dynamické publikaci aktivní nejvýše jedna
-  verze každého řadiče (<<life-cycle>>),
+* odkaz na existující tabulku a řadič aktuální nebo bezprostředně předchozí statické publikace včetně verze; v dynamické publikaci aktivní nejvýše jedna
+  verze každého řadiče – ověřuje se v posloupnosti publikací (<<life-cycle>>),
 * v každé VMS nejvýše jedna zpráva VMS s indexem 1 (bez cyklování),
-* `statusUpdateTime` řadiče rovný nejvyššímu `timeLastSet` jeho VMS,
+* u řadiče tabulky `CzechVmsTable-mobileVms` bez polohy ve statické publikaci má každá aktivní VMS `vmsLocationOverride`,
+* `statusUpdateTime` u každého řadiče kromě deaktivovaného (<<rozsah>>),
 * deaktivace: `vmsControllerFault` = `_extended`, `@_extendedValue` podle <<tab-faultIdentifier>>
-  a `faultLastUpdateTime`,
-* kardinality zúžené pravidly NDIC (v tabulkách elementů tmavě modře).
+  a `faultLastUpdateTime`.
 
 === Popis polohy VMS
 
 * Pevně umístěné značky:
 ** poloha se popisuje vždy ve *statické publikaci*,
-** při trvalé změně polohy se vydá nová verze řadiče s aktualizovaným popisem polohy.
+** trvalá změna polohy se do statické publikace promítne s nejbližším vydáním sítě Global Network; do té doby
+   ji nese `vmsLocationOverride`.
 * Vozíky a přenosné značky:
 ** ve stavu VMS (`vmsStatus`) se uvádí element `vmsLocationOverride` s aktuální polohou (geografickou
    i vůči jízdnímu pruhu a pásu); struktura je shodná s `vmsLocation` ve statické publikaci,
@@ -165,8 +169,7 @@ include::{kitdir}/shared/cs/validace.adoc[]
 ** pohybující se mobilní VMS (na vozíku).
 * Tyto změny se řeší zcela v dynamické publikaci pomocí `vmsLocationOverride`; nevzniká nová verze řadiče.
 * Při trvalejším umístění mobilní VMS (déle než 6 měsíců) lze kvůli optimalizaci přenášených dat vytvořit
-  novou statickou verzi s aktualizovaným popisem polohy; nakládání s původními verzemi popisuje
-  <<life-cycle>>.
+  s nejbližším vydáním sítě Global Network novou statickou verzi s aktualizovaným popisem polohy (<<life-cycle>>).
 * Přesun mobilní VMS (vozíku):
 ** při odstranění z původního místa se v dynamické publikaci deaktivuje; statická publikace se nemění,
 ** při přistavení na nové místo se v dynamické publikaci reaktivuje.

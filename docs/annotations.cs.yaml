@@ -23,11 +23,11 @@ VmsPublication:
     ndic: Stav celého řadiče; obsahuje vždy stav všech VMS daného řadiče.
 VmsControllerStatus:
   vmsControllerTableReference:
-    ndic: Identifikátor a verze tabulky ve statické publikaci (verze se mění jen ve výjimečných případech).
+    ndic: Identifikátor a verze tabulky ve statické publikaci (verze odpovídá vydání sítě Global Network).
   vmsControllerReference:
-    ndic: Identifikátor a verze řadiče ve statické publikaci (verze se mění při změně konfigurace či polohy).
+    ndic: Identifikátor a verze řadiče ve statické publikaci (verze odpovídá vydání sítě Global Network).
   statusUpdateTime:
-    ndic: Čas aktualizace řadiče = nejvyšší `timeLastSet` jeho VMS. Neuvádí se jen při deaktivaci řadiče,
+    ndic: Čas poslední aktualizace stavu řadiče ze zdroje (obnovuje se i beze změny stavu). Neuvádí se jen při deaktivaci řadiče,
       kdy je čas v `vmsControllerFault`.
   vmsStatus:
     ndic: Vynechává se jen při deaktivaci řadiče.
@@ -149,4 +149,4 @@ Carriageway:
   lane:
     card: 1..1
     ndic: '`laneNumber` (1 = první pruh zprava, 0 = zpevněná krajnice), řídí-li VMS jízdní pruh, nebo
-      `laneUsage` = `allLanesCompleteCarriageway`, platí-li pro celý jízdní pás.'
+      `laneUsage` = `allLanesCompleteCarriageway`, platí-li pro celý jízdní pás. Hodnota 0 (zpevněná krajnice) je národní konvence mimo definici modelu.'

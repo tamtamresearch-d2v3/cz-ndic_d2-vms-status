@@ -1,16 +1,16 @@
 == Other important aspects
 
+[[rozsah]]
 === Publication scope
 
-* The publication contains either:
-** all relevant controllers, or
-** only the controllers that have changed.
+* The publication always contains all controllers of the table whose version is active.
+* The consumer considers the status of a controller whose `statusUpdateTime` is older than 15{nbsp}minutes unknown.
 * A controller is always given with its whole structure, even if only one element has changed; the other
   parts keep their original times.
 * `publicationTime` is the time the publication was generated; it changes with every generated publication,
   even if the content has not changed.
-* The currency of the controller status (`statusUpdateTime`) is given by the latest setting time
-  (`timeLastSet`) of the individual VMS of the controller.
+* `statusUpdateTime` is the time of the last update of the controller status from the source (it is renewed
+  even without a change of the status). It is omitted only for a deactivated controller.
 
 === VMS configuration
 
@@ -65,12 +65,10 @@ include::{samplesdir}/dynamic-5-trailer.xml[tag=dynamic-config,indent=0]
 ==== Controller life cycle
 
 * In the dynamic publication only one version of each controller (`vms:VmsController`) is active at any time.
-* Transition to a new controller version:
-** the original controller version is deactivated first,
-** then the status of the new version is published.
-* A new version created only by a new Global Network release (without a change of the controller) is not
-  deactivated: from the validity of the new table the dynamic publication refers directly to the new version.
-  Deactivation applies only to a change of the controller (relocation, layout change) and to its withdrawal.
+* A new controller version is created only with a new Global Network release (the version corresponds to the
+  network release) and is not deactivated:
+  from the issue of the new table the dynamic publication refers directly to the new version.
+  Deactivation applies only to the withdrawal of the controller and to the relocation of a trailer.
 * Deactivation can also be used to take a sign out of service completely.
 
 ==== Controller deactivation and reactivation
@@ -79,6 +77,7 @@ include::{samplesdir}/dynamic-5-trailer.xml[tag=dynamic-config,indent=0]
 ** `faultLastUpdateTime` with the time of deactivation,
 ** `vmsControllerFault` with the value `_extended` and the attribute `@_extendedValue` according to
    <<tab-faultIdentifier>>.
+* The `@_extendedValue` values are a national extension of the enumeration `VmsControllerFaultEnum` (the model's `_extended` mechanism); they are not part of the standard and their list is complete.
 
 [#tab-faultIdentifier]
 .Values of the `@_extendedValue` attribute
@@ -132,13 +131,18 @@ include::{samplesdir}/dynamic-5-trailer_deactivated.xml[tag=fault,indent=0]
   `x-format:cz-ndic_d2-vms-table-v1.3` by the table and controller identifier and version, the VMS by `@vmsIndex`
   and the display area by `@displayAreaIndex`; if the status refers to a version the consumer does not have, the
   consumer loads the current table.
-* *Publication scope:* the publication contains all controllers or only the changed ones; a controller is always
-  given as a whole structure, so the consumer replaces the whole controller status and a controller missing from
-  the publication keeps its last status.
+* *Reference version:* NDIC issues a new version of the static publication before messages start to refer to it; from its issue, newly generated messages refer only to it. Besides the current static publication the consumer keeps the previous one and matches a reference exactly by identifier and version, first in the current and then in the previous one. If it is not found, the consumer loads the current static publication once; if it is still not found, that part of the message is skipped – the message is not erroneous because of it. The previous publication is discarded as soon as messages refer only to versions of the current one. The status of a new controller version replaces the status of its older versions.
+* *Publication scope:* the publication always contains all controllers of the table whose version is active; a
+  controller is always given as a whole structure, so the consumer replaces the whole controller status. The
+  consumer considers the status of a controller whose `statusUpdateTime` is older than 15{nbsp}minutes unknown
+  (<<rozsah>>).
+* *Missing object:* a controller of the table missing from the publication has no current status (<<rozsah>>).
+* *Controller removal:* before removing a controller from the table NDIC deactivates it (`vmsControllerDeactivated`);
+  the status of a controller that is not in the table is skipped by the consumer.
 * *Override:* `vmsDynamicConfiguration` and `vmsLocationOverride` replace the configuration or the location from
   the static publication as a whole.
 * *Deactivation:* a controller with `vmsControllerFault` = `_extended` and `@_extendedValue` according to
-  <<tab-faultIdentifier>> is inactive; a status of the same version without a fault activates it again
+  <<tab-faultIdentifier>> is inactive; the consumer treats a controller with any `vmsControllerFault` (including `other` or an undescribed `@_extendedValue`) as inactive and does not display its VMS. A status of the same version without a fault activates it again
   (<<life-cycle>>).
 * *Boolean values:* a missing boolean element means that the state is not known, not the value "false".
 include::{kitdir}/shared/en/zpracovani.adoc[]
@@ -147,20 +151,21 @@ include::{kitdir}/shared/en/zpracovani.adoc[]
 === Validation
 
 include::{kitdir}/shared/en/validace.adoc[]
-* a reference to an existing table and controller of the static publication including the version; at most one
-  version of each controller active in the dynamic publication (<<life-cycle>>),
+* a reference to an existing table and controller of the current or the immediately preceding static publication including the version; at most one
+  version of each controller active in the dynamic publication – checked in the sequence of publications
+  (<<life-cycle>>),
 * at most one VMS message with index 1 in each VMS (no cycling),
-* the controller `statusUpdateTime` equal to the latest `timeLastSet` of its VMSs,
+* for a controller of the table `CzechVmsTable-mobileVms` without a location in the static publication, every active VMS has `vmsLocationOverride`,
+* `statusUpdateTime` for every controller except a deactivated one (<<rozsah>>),
 * deactivation: `vmsControllerFault` = `_extended`, `@_extendedValue` according to <<tab-faultIdentifier>> and
-  `faultLastUpdateTime`,
-* cardinalities restricted by NDIC rules (dark blue in the element tables).
+  `faultLastUpdateTime`.
 
 === VMS location
 
 * Fixed signs:
 ** the location is always described in the *static publication*,
-** on a permanent change of location a new controller version with an updated location description is
-   issued.
+** a permanent change of location is reflected in the static publication with the next Global Network release;
+   until then it is carried by `vmsLocationOverride`.
 * Trailers and portable signs:
 ** the VMS status (`vmsStatus`) contains the element `vmsLocationOverride` with the current location
    (geographic and relative to lanes and carriageway); its structure is the same as `vmsLocation` in the
@@ -176,8 +181,8 @@ include::{kitdir}/shared/en/validace.adoc[]
 * These changes are handled entirely in the dynamic publication with `vmsLocationOverride`; no new
   controller version is created.
 * When a mobile VMS stays in place longer (more than 6 months), a new static version with an updated
-  location description may be created to reduce the transferred data; the handling of the original
-  versions is described in <<life-cycle>>.
+  location description may be created with the next Global Network release to reduce the transferred data
+  (<<life-cycle>>).
 * Relocation of a mobile VMS (trailer):
 ** when it is removed from the original place, it is deactivated in the dynamic publication; the static
    publication does not change,

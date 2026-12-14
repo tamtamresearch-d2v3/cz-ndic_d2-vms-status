@@ -10,4 +10,10 @@ Formát převeden na model DATEX II 3.7 (dříve cz-ndic_d2-vms-v1.1 (DATEX II 3
   a v dynamické konfiguraci `textCodeListIdentifier`, `maxNumberOfCharacters` a `overriddenLaneAssociation`.
 * Síť Global Network označena `CZ-RSD-GlobalNetwork`; staničení se uvádí číslem komunikace (`roadNumber`).
 
+Kandidát na vydání RC2 (proti RC1):
+
+* `feedType` ve vzorcích bez přípony `-pull` (`x-source:cz-ndic_d2-vms-status-fixed-v3`, `…-mobile-v3`); vzorky bez `xsi:schemaLocation`.
+* Odkazy na tabulku a řadič ve verzi `251201` ve vzorcích `dynamic-1-ZPI.xml`, `dynamic-1-ZPI-composite.xml`, `dynamic-6-prism.xml`; `dynamic-4-parking_full.xml` odkazuje na řadič `e2p7j5pc26`.
+* Nový vzorek `dynamic-5-trailer_reactivated.xml` (opětovná aktivace vozíku).
+
 Podrobný popis viz dokumentace formátu (příloha Historie změn dokumentace).
