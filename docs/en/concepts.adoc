@@ -34,9 +34,8 @@ The publication header contains:
    by the `@profileName` and `@profileVersion` attributes,
 ** the `feedDescription` element is not used.
 * `publicationTime` – time the publication was generated; the publication is issued periodically and every
-  generated publication (in every period) has a new time, even if the values have not changed. If a file is
-  made available outside the update period (assembled from previous values without a change of content),
-  `publicationTime` does not change; only the time the file was made available changes.
+  generated publication (in every period) has a new time, even if the values have not changed. A message served
+  on request between two periods is the message of the last period, including `publicationTime`.
 * `publicationCreator` – publication provider:
 ** country code in lower case (`cz`),
 ** provider abbreviation (`nationalIdentifier`).

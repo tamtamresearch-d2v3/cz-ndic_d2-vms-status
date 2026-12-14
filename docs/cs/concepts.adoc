@@ -32,8 +32,8 @@ Hlavička publikace obsahuje:
    `@profileVersion`,
 ** element `feedDescription` se nepoužívá.
 * `publicationTime` – čas vygenerování publikace; publikace se vydává periodicky a každé vygenerování (v každé
-  periodě) má nový čas, i když se hodnoty nezměnily. Je-li soubor vystaven mimo periodu aktualizace (sestaven
-  z předchozích hodnot beze změny obsahu), `publicationTime` se nemění; mění se jen čas vystavení souboru.
+  periodě) má nový čas, i když se hodnoty nezměnily. Zpráva vydaná na žádost mezi dvěma
+  periodami je zprávou poslední periody včetně `publicationTime`.
 * `publicationCreator` – poskytovatel publikace:
 ** kód země malými písmeny (`cz`),
 ** zkratka poskytovatele (`nationalIdentifier`).

@@ -19,6 +19,7 @@
    komunikace (`roadNumber`) místo modelu `mileage` – shodně se situačními formáty.
 * Změny kandidáta na vydání RC2 proti RC1:
 ** Nové podkapitoly Zpracování u odběratele (<<zpracovani>>) a Validace (<<validace>>); odběratel zpracovává jen zprávy s přesnou verzí profilu a zprávu nevalidní proti schématu odmítne celou.
+** Upřesněn `publicationTime`: nový čas v každé periodě; zpráva vydaná na žádost mezi periodami je zprávou poslední periody.
 ** Publikace obsahuje vždy všechny řadiče s aktivní verzí; `statusUpdateTime` je čas poslední aktualizace stavu ze zdroje, stav starší než 15{nbsp}minut je neznámý; vazba na `timeLastSet` zrušena.
 ** Postup při nové verzi statické publikace: odkaz se páruje v aktuální, pak v předchozí verzi, jinak se část zprávy přeskočí.
 ** Řadič s jakoukoli poruchou (`vmsControllerFault`) je neaktivní; hodnoty `@_extendedValue` jsou národní rozšíření výčtu.
